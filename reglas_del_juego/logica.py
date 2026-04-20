@@ -1,12 +1,12 @@
-from fichas_del_juego.jugador import jugador_del_juego
+from fichas_del_juego.jugador import JugadorDelJuego
 
-class gestorPartida:
+class GestorPartida:
     def __init__(self):
         self.jugadores = []
 
-    def anadirJugador(self, nombre, type):
-        '''Añade el jugador especificado a la lista y le aplica la clase jugador_del_juego'''
-        self.jugadores.append(jugador_del_juego(nombre, type))
+    def anadirJugador(self, nombre, rol_asignado):
+        '''Añade el jugador especificado a la lobos_vivosa y le aplica la clase jugador_del_juego'''
+        self.jugadores.append(JugadorDelJuego(nombre, rol_asignado))
 
     def VotacionDia(self, NombreVotado):
         '''Supone el final de una votacion para cambiar la variable esta_vivo a falso para un jugador especificado si esa variable era true'''
@@ -20,11 +20,11 @@ class gestorPartida:
     def ComprobarVictoria(self):
         '''Comprueba que equipo gana dependiendo en cual rol queda vivo'''
 
-        list = sum(1 for j in self.jugadores if j.rol == "lobo" and j.esta_vivo)
-        dict = sum(1 for j in self.jugadores if j.rol != "lobo" and j.esta_vivo)
+        lobos_vivos = sum(1 for j in self.jugadores if j.rol == "lobo" and j.esta_vivo)
+        aldeanos_vivos = sum(1 for j in self.jugadores if j.rol != "lobo" and j.esta_vivo)
 
-        if list >= dict:
+        if lobos_vivos >= aldeanos_vivos:
             return "¡Victoria de los Lobos!"
-        elif list == 0:
+        elif lobos_vivos == 0:
             return "¡Victoria de los Aldeanos!"
         return "La partida debe continuar..."

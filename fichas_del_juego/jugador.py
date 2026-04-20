@@ -1,10 +1,11 @@
-class jugador_del_juego:
+class JugadorDelJuego:
     def __init__(self, nombre, Rol):
         self.Nombre = nombre
         self.rol = Rol
         self.esta_vivo = True
 
     def AccionNocturna(self, objetivo=None):
+        '''Segun el rol del jugador realiza su accion determinada sobre el jugador objetivo si puede'''
         if not self.esta_vivo:
             return f"{self.Nombre} está muerto."
 
