@@ -1,4 +1,4 @@
-#🐺 El Juego del Lobo (Refactorizado)
+# 🐺 El Juego del Lobo (Refactorizado)
 
 # fichas_del_juego package
 
