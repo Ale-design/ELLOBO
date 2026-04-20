@@ -1,0 +1,2 @@
+
+ROL = ("lobo", "vidente", "aldeano")
